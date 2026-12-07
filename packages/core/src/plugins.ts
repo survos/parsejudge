@@ -47,6 +47,9 @@ export const plugins: ReadonlyArray<Plugin> = [
     presets: [
       { id: "rusto_ppocrv6_tiny", provider: "rusto", label: "rusto PP-OCRv6 tiny", mode: "tiny", config: { model: "tiny" }, listPriceUsdPerPage: 0, hosted: true },
       { id: "rusto_ppocrv6_small", provider: "rusto", label: "rusto PP-OCRv6 small", mode: "small", config: { model: "small" }, listPriceUsdPerPage: 0, hosted: true },
+      // layout_reading: rusto-core's column-aware line order (OcrRunOptions::layout_reading), no layout model.
+      { id: "rusto_ppocrv6_tiny_reading", provider: "rusto", label: "rusto PP-OCRv6 tiny + reading order", mode: "tiny", config: { model: "tiny", layout_reading: true }, listPriceUsdPerPage: 0, hosted: true },
+      { id: "rusto_ppocrv6_small_reading", provider: "rusto", label: "rusto PP-OCRv6 small + reading order", mode: "small", config: { model: "small", layout_reading: true }, listPriceUsdPerPage: 0, hosted: true },
     ],
   },
 ];

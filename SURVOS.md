@@ -9,6 +9,10 @@ PP-OCRv6 engine behind a Mistral-compatible `POST /v1/ocr`.
 - **`packages/core/src/plugins.ts`**: a `rusto` provider through the `#plugins` hook, with two presets,
   `rusto_ppocrv6_tiny` and `rusto_ppocrv6_small`. The page goes to rusto inline as a `data:` URI, so the server
   needs no `OCR_ALLOWED_HOSTS`. Reads `RUSTO_OCR_URL` (and `RUSTO_OCR_KEY` if the server sets `OCR_API_KEY`).
+  Two more presets, `rusto_ppocrv6_tiny_reading` and `rusto_ppocrv6_small_reading`, send `"layout_reading": true`,
+  which turns on rusto-core's column-aware line order (`OcrRunOptions::layout_reading`). Upstream rusto-server does
+  not accept that field yet (it is ignored, so those presets match the plain ones); it needs a three-line server
+  patch that passes it through to `detect_text`.
 - **No public tunnel**: the Reducto adapter uploads the page bytes (`/upload`, then `reducto://`) and the Mistral
   adapter sends a `data:` URI, so no provider has to fetch from `PUBLIC_URL`. The upstream README's cloudflared step
   is not needed.
