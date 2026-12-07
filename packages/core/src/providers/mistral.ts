@@ -4,6 +4,13 @@ import { decodeBody, sendJson } from "../http.ts";
 import { joinNonEmpty } from "../json.ts";
 import { credential, done, type ProviderAdapter } from "../provider.ts";
 
+// Local build: inline page bytes, so no public tunnel is needed.
+const toBase64 = (bytes: Uint8Array): string => {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+};
+
 const Page = Schema.Struct({
   markdown: Schema.String,
   tables: Schema.optional(Schema.Array(Schema.Struct({ id: Schema.String, content: Schema.String }))),
@@ -28,7 +35,7 @@ export const mistral: ProviderAdapter = {
       "mistral_ocr",
       HttpClientRequest.post("https://api.mistral.ai/v1/ocr").pipe(
         HttpClientRequest.bearerToken(key),
-        HttpClientRequest.bodyJsonUnsafe({ ...config, document: { type: "image_url", image_url: page.imageUrl } }),
+        HttpClientRequest.bodyJsonUnsafe({ ...config, document: { type: "image_url", image_url: `data:image/png;base64,${toBase64(yield* page.image)}` } }),
       ),
     );
     const { pages } = yield* decodeBody("mistral_ocr", Ocr, response.body);

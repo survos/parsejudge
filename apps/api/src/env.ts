@@ -28,6 +28,8 @@ export interface Env {
   readonly OPENAI_JWT_SUBJECT: string;
   /** Private P-256 JWK (JSON, with `kid`) whose public half is uploaded to the OpenAI identity provider. */
   readonly OPENAI_SIGNING_KEY: string;
+  /** Self-hosted alternative to workload identity: a plain OpenAI API key. */
+  readonly OPENAI_API_KEY?: string;
   /** OpenAI model for the small-model steps (page notes, error locations, run titles), on the same workload identity. */
   readonly SMALL_MODEL: string;
   readonly JUDGE_REASONING_EFFORT: "low" | "medium" | "high";

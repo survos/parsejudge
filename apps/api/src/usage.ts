@@ -48,7 +48,8 @@ const num = (value: unknown): number => (typeof value === "number" && Number.isF
 
 /** OpenAI bearer token for the ParseJudge project, from OIDC workload identity. */
 export const openAIToken = (env: Env) =>
-  workloadToken({
+  // Self-hosted: a plain API key instead of workload identity.
+  env.OPENAI_API_KEY ? Effect.succeed(env.OPENAI_API_KEY) : workloadToken({
     authUrl: env.OPENAI_AUTH_URL,
     identityProviderId: env.OPENAI_IDENTITY_PROVIDER_ID,
     serviceAccountId: env.OPENAI_SERVICE_ACCOUNT_ID,

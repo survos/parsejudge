@@ -134,7 +134,7 @@ const BUILTIN_PRESETS: ReadonlyArray<Preset> = [
     mode: "OCR 4.1",
     config: { model: "mistral-ocr-4-1", table_format: "html" },
     listPriceUsdPerPage: 0.004,
-    hosted: false,
+    hosted: true, // local build: MISTRAL_API_KEY from .dev.vars
   },
   {
     id: "extend_performance_agentic",

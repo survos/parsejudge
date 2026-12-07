@@ -37,10 +37,15 @@ export const reducto: ProviderAdapter = {
   credentialKeys: ["REDUCTO_API_KEY"],
   submit: Effect.fn("reducto.submit")(function* (page, config, credentials) {
     const key = yield* credential("reducto", credentials, "REDUCTO_API_KEY");
+    // Local build: upload the page bytes instead of handing Reducto a URL, so no public tunnel is needed.
+    const form = new FormData();
+    form.append("file", new Blob([new Uint8Array(yield* page.image)], { type: "image/png" }), "page.png");
+    const upload = yield* sendJson("reducto", request(key, HttpClientRequest.post(`${BASE_URL}/upload`)).pipe(HttpClientRequest.bodyFormData(form)));
+    const { file_id } = yield* decodeBody("reducto", Schema.Struct({ file_id: Schema.String }), upload.body);
     const response = yield* sendJson(
       "reducto",
       request(key, HttpClientRequest.post(`${BASE_URL}/parse_async`)).pipe(
-        HttpClientRequest.bodyJsonUnsafe({ ...config, input: page.imageUrl }),
+        HttpClientRequest.bodyJsonUnsafe({ ...config, input: file_id }),
       ),
     );
     return pending((yield* decodeBody("reducto", Created, response.body)).job_id);
